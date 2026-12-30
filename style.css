@@ -265,11 +265,7 @@ article {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .glow {
-        display: none;
-    }
-}
+
 
 .glow::before {
     content: "";
@@ -452,6 +448,36 @@ body::after {
     }
 }
 
+/* ==================================
+   SUNRISE ANIMATION FIX
+================================== */
+
+/* Keep the background dark blue */
+body {
+    background: #101a30;
+    position: relative;
+    isolation: isolate;
+}
+
+/* Sunrise animation */
+.glow {
+    display: block;
+    z-index: -1;
+}
+
+/* Second sunrise effect */
+body::after {
+    display: block;
+    z-index: -1;
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .glow,
+    body::after {
+        display: none;
+    }
+}
 @media (prefers-reduced-motion: reduce) {
     .glow,
     body::after {
